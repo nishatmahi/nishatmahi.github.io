@@ -93,11 +93,11 @@ h1, h2, h3 { font-family: "Lora", Georgia, serif; line-height: 1.25; }
 /* Sections */
 section { margin-top: 48px; }
 h2 {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--muted);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 800;
   margin: 0 0 20px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
@@ -260,3 +260,5 @@ footer p { margin: 0; }
 
 .points { margin: 0 0 14px; padding-left: 20px; }
 .points li { margin-bottom: 6px; }
+
+.status { margin: 0 0 18px; font-weight: 600; color: var(--accent); }
