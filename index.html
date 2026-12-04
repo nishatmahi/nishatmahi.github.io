@@ -44,7 +44,11 @@
       <article class="entry">
         <h3>Advances in Stylized Image Captioning: A Systematic Review of Methods, Benchmarks, Evaluation, and Research Gaps</h3>
         <p class="meta">Nishat Tasnim, Dipannita Biswas · <span class="venue">IET Computer Vision</span>, 2026 · <a href="https://doi.org/10.1049/cvi2.70092">DOI: 10.1049/cvi2.70092</a></p>
-        <p>A systematic review of stylized image captioning from 2016 to 2026: 832 records screened and 49 primary studies included. It traces the field's shift from CNN-LSTM and adversarial models to Transformer, controllable and LLM-based generation, and finds that evaluation remains fragmented, with two small English benchmarks still central. It identifies five open challenges: style versus visual grounding, evaluation standards, moving beyond English and culture, safety/bias/hallucination, and stylized versus controllable captioning.</p>
+        <ul class="points">
+          <li>Systematic review of stylized image captioning from 2016 to 2026, covering 49 primary studies.</li>
+          <li>Traces the shift from CNN-LSTM and adversarial models to Transformer, controllable and LLM-based generation.</li>
+          <li>Identifies open challenges: balancing style with visual grounding, evaluation standards, moving beyond English, and safety and bias.</li>
+        </ul>
         <figure class="figure">
           <img src="review-timeline.png" alt="Timeline of stylized image captioning from 2016 to 2026, showing the shift from switching decoders and adversarial multi-style to retrievable, grounded, disentangled, contrastive, and reasoning-based methods." loading="lazy">
           <figcaption>A decade of stylized image captioning (2016–2026): from switching decoders and adversarial multi-style to retrieval, grounding, disentanglement, contrastive and zero-shot learning, and reasoning- and LLM-based generation.</figcaption>
@@ -52,40 +56,16 @@
       </article>
       <article class="entry">
         <h3>BnStyleCap: Learning Bangla Stylized Image Captioning from Synthetic Supervision</h3>
-        <p class="meta">N. Tasnim and D. Biswas · <span class="venue">International Journal of Multimedia Information Retrieval</span> · under review</p>
-        <p>Bangla has limited humorous and romantic resources for training stylized image captioning models. To address this gap, we use a large language model to rewrite factual image descriptions, creating two synthetic datasets after automatic checks: BnHumor17K (17,362 captions) and BnRomance17K (17,344 captions). We also introduce BnStyleCap, a two-stage model comprising a multilingual encoder, a prefix mapper, and a Bangla GPT-2 decoder. It first learns factual captioning from image-caption pairs, then learns each style from noisy text embeddings of synthetic captions without requiring style-specific images. A modality offset adapts image inputs during inference. Using BanglaView, the Bangla descriptions of Flickr30k, as the factual source, a text classifier recognizes the intended style in 77.9% of humorous and 89.0% of romantic captions. On BNature, the respective results are 84.0% and 76.8%. Among prompted vision-language models, Claude Opus 5.5 performs best in style expression and image grounding, while Gemma 3 12B expresses style well but remains less connected to the image. Despite having only 0.59 billion parameters, BnStyleCap achieves better image grounding than Gemma 3 while producing recognizable styles without external services. Across both factual sources, BnStyleCap generates recognizable humorous and romantic Bangla captions and grounds them in the image better than the much larger Gemma 3, showing that synthetic unpaired supervision is an effective source of Bangla style.</p>
+        <p class="meta">Nishat Tasnim, Dipannita Biswas · <span class="venue">International Journal of Multimedia Information Retrieval</span> · under review · extended from my undergraduate thesis at KUET · <a href="https://github.com/nishatmahi/Stylenet_Bengali" rel="noopener">code</a></p>
+        <ul class="points">
+          <li>Built two synthetic Bangla style datasets, BnHumor17K and BnRomance17K, by rewriting factual captions with a large language model.</li>
+          <li>Two-stage model with a multilingual CLIP encoder, a prefix mapper and a Bangla GPT-2 decoder: it learns factual captioning from images, then each style from text alone.</li>
+          <li>With only 0.59 billion parameters, it grounds captions in the image better than Gemma 3 12B while producing recognizable humorous and romantic styles.</li>
+        </ul>
         <figure class="figure">
           <img src="bnstylecap-overview.png" alt="Overview of BnStyleCap: construction of the synthetic style dataset, two-stage training, and captioning a new image with evaluation." loading="lazy">
           <figcaption>Overview of BnStyleCap. (a) Construction of the synthetic style dataset. (b) Two-stage training. (c) Captioning a new image and evaluation.</figcaption>
         </figure>
-      </article>
-      <article class="entry">
-        <h3>Rationale Distillation and Faithfulness Testing for Bangla Medical Visual Question Answering</h3>
-        <p class="meta">N. Tasnim, M. T. Elahi and Z. F. Tripty · submitted to <span class="venue">MIDL (Medical Imaging with Deep Learning)</span></p>
-        <p>Medical visual question answering (VQA) models can explain their answers only if they are trained on rationales, and no Bangla medical VQA dataset with rationales has been published. We build three, BnX-RAD, BnX-SLAKE and BnX-Path, with 41,227 Bangla rationales. Each rationale is written by MedGemma from the image, the question, the reference answer and retrieved textbook passages, rewritten when it does not lead to the answer, and translated into Bangla. We train a compact Bangla model in four ways: answer only, answer before rationale, answer after rationale, and two stages, where one model writes the rationale and another answers from it. Closed-ended questions have a fixed set of options and are scored by accuracy; open-ended questions have free-text answers and are scored by ROUGE-L, the word overlap with the reference answer. Closed-ended accuracy on BnX-RAD, BnX-SLAKE and BnX-Path is 75.00%, 82.21% and 85.05% for answer only; 78.68%, 77.64% and 83.36% for answer before rationale; 67.28%, 75.48% and 79.31% for answer after rationale; and 63.24%, 71.39% and 84.28% for two stages. Open-ended ROUGE-L for the same four setups is 45.3, 63.6 and 16.6; 35.06, 64.84 and 17.17; 27.07, 62.94 and 14.02; and 23.12, 60.04 and 15.56. Answer before rationale is the best of the three setups that write a rationale in five of the six combinations of dataset and question type; answer only scores higher than it on closed-ended BnX-SLAKE and BnX-Path and open-ended BnX-RAD. To test whether the answers depend on the evidence, we replace one input at test time. Removing the image lowers accuracy by up to 14.71 points on BnX-RAD but at most 1.90 on BnX-Path. When the rationale is replaced with one supporting another answer, the model gives that answer for 56.99% of BnX-RAD and 58.89% of BnX-SLAKE questions, against 22.79% and 19.71% for its MedGemma teacher.</p>
-      </article>
-    </section>
-
-    <!-- 3. Research: thesis -->
-    <section aria-labelledby="bn-h">
-      <h2 id="bn-h">Research</h2>
-      <article class="entry">
-        <h3>Style Controlled Image Captioning in Bangla</h3>
-        <p class="meta">Undergraduate thesis, KUET · extended into the journal manuscript <em>BnStyleCap: Learning Bangla Stylized Image Captioning from Synthetic Supervision</em>, under review at the International Journal of Multimedia Information Retrieval · <a href="https://github.com/nishatmahi/Stylenet_Bengali" rel="noopener">code</a></p>
-        <p>The first Bangla model that writes factual, humorous and romantic captions for an image. Because no Bangla stylized caption data existed, humorous and romantic captions were written by an LLM from human factual captions for 35,618 images and checked with caption-level constraints, yielding 17,362 humorous and 17,344 romantic training captions. A multilingual vision-language encoder (NLLB-CLIP) shares one space for Bangla images and text; a prefix mapping network feeds a Bangla GPT-2 decoder, and style tokens switch the mode. Stage 1 learns factual captioning from images, Stage 2 learns style from text alone, and a scaled mean offset bridges the image-text gap at inference.</p>
-
-        <div class="results" aria-label="Results on 1,000 test images">
-          <p class="results-caption">Results of BnStyleCap on 1,000 test images, compared with Qwen2.5-VL 7B prompted zero-shot.</p>
-          <dl>
-            <div class="r"><dt>Style accuracy, romantic</dt><dd><strong>89.0%</strong> vs 82.0%</dd></div>
-            <div class="r"><dt>Style accuracy, humorous</dt><dd><strong>77.9%</strong> vs 78.9% <span class="note">(statistically tied)</span></dd></div>
-            <div class="r"><dt>CLIP-S, humorous</dt><dd><strong>0.485</strong> vs 0.216</dd></div>
-            <div class="r"><dt>CLIP-S, romantic</dt><dd><strong>0.451</strong> vs 0.079</dd></div>
-            <div class="r"><dt>BERTScore vs human refs, humorous</dt><dd><strong>53.28</strong> vs 46.00</dd></div>
-            <div class="r"><dt>BERTScore vs human refs, romantic</dt><dd><strong>53.61</strong> vs 47.42</dd></div>
-          </dl>
-          <p class="factual-line"><span class="label">Factual mode</span> BLEU-1 65.5 · BLEU-3 36.2 · METEOR 34.9 · ROUGE-L 46.2 · CIDEr 62.8</p>
-        </div>
 
         <div class="cards">
           <figure class="card">
@@ -100,14 +80,18 @@
           </figure>
         </div>
       </article>
-
-      <!-- 4. Research: Explainable Medical VQA -->
       <article class="entry">
-        <h3>Explainable Medical Visual Question Answering in Bangla</h3>
-        <p class="meta">Submitted to MIDL</p>
-        <p>Building Bangla versions of rationale-annotated MedVQA benchmarks (R-RAD, R-SLAKE, R-PathVQA) and adapting MedThink (Gai et al., 2024), a lightweight generative MedVQA framework that outputs an answer together with a medical decision-making rationale, to the Bangla language.</p>
+        <h3>Rationale Distillation and Faithfulness Testing for Bangla Medical Visual Question Answering</h3>
+        <p class="meta">Nishat Tasnim, Md. Towha Elahi, Zannatul Fardaush Tripty · submitted to <span class="venue">MIDL (Medical Imaging with Deep Learning)</span> · Elite Research Lab · <a href="https://github.com/nishatmahi/Medthink-Code" rel="noopener">code</a></p>
+        <ul class="points">
+          <li>Built BnX-RAD, BnX-SLAKE and BnX-Path, Bangla medical VQA datasets with 41,227 rationales grounded in retrieved textbook knowledge.</li>
+          <li>Distilled the rationales of a MedGemma teacher into a compact Bangla model that gives both an answer and an explanation.</li>
+          <li>Tested faithfulness by replacing the image or the rationale at test time, to see whether the answers actually depend on the evidence.</li>
+        </ul>
       </article>
     </section>
+
+    
 
     <!-- 5. Projects -->
     <section aria-labelledby="proj-h">
@@ -119,6 +103,14 @@
           <ul class="badges"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Django REST Framework</li><li>SQLite</li></ul>
           <p class="proj-links"><a href="https://github.com/nishatmahi/404-project" rel="noopener">GitHub</a> · <a href="https://404-project-git-main-nishatmahis-projects.vercel.app" rel="noopener">Live demo</a></p>
         </article>
+
+        <article class="project">
+          <h3>Melody: Music Recognition App</h3>
+          <p>A Flutter mobile app that records a few seconds of audio to recognize the song, shows its lyrics, keeps a history of discovered music and lets users chat with friends, with Google sign-in through Firebase.</p>
+          <ul class="badges"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>GetX</li></ul>
+          <p class="proj-links"><a href="https://github.com/nishatmahi/melody_app" rel="noopener">GitHub</a></p>
+        </article>
+
 
         <article class="project">
           <h3>pdf-to-markdown</h3>

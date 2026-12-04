@@ -257,3 +257,6 @@ footer p { margin: 0; }
   .results dl { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
 }
+
+.points { margin: 0 0 14px; padding-left: 20px; }
+.points li { margin-bottom: 6px; }
